@@ -92,7 +92,7 @@ const LIC = (function(){
       '<p id="licErr" role="alert" style="color:var(--red)"></p><button class="btn btn-green" id="licOk">Activar</button>'+
       '<div style="height:8px"></div><button class="btn btn-ghost" onclick="closeModal()">Cerrar</button>');
     document.getElementById('licWa').onclick=()=>{
-      const t='Hola, quiero '+(ren?'renovar':'activar')+' Fiado por un año.\nTienda: '+(CFG.tienda||'')+(CFG.tendero?'\nNombre: '+CFG.tendero:'')+'\nEquipo: '+equipoTxt();
+      const t='Hola, quiero '+(ren?'renovar':'activar')+' Fiado por un año.\nTienda: '+(CFG.tienda||'')+(CFG.tendero?'\nNombre: '+CFG.tendero:'')+'\nEquipo: '+equipoTxt()+'\nApp: '+location.origin+location.pathname.replace(/index\.html$/,'');
       window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank');
     };
     document.getElementById('licOk').onclick=async()=>{
