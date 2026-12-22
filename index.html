@@ -30,8 +30,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Fiado">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B5D3B'/%3E%3Crect x='24' y='18' width='6' height='64' fill='%23C63A2A'/%3E%3Ctext x='58' y='68' font-family='Georgia,serif' font-size='52' fill='%23FAF7F0' text-anchor='middle'%3E%24%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="data:application/json,%7B%22name%22%3A%22Fiado%20-%20Cuaderno%20del%20tendero%22%2C%22short_name%22%3A%22Fiado%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FAF7F0%22%2C%22theme_color%22%3A%22%230B5D3B%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2527%2520viewBox%253D%25270%25200%2520100%2520100%2527%253E%253Crect%2520width%253D%2527100%2527%2520height%253D%2527100%2527%2520rx%253D%252722%2527%2520fill%253D%2527%25230B5D3B%2527%252F%253E%253Crect%2520x%253D%252724%2527%2520y%253D%252718%2527%2520width%253D%25276%2527%2520height%253D%252764%2527%2520fill%253D%2527%2523C63A2A%2527%252F%253E%253Ctext%2520x%253D%252758%2527%2520y%253D%252768%2527%2520font-family%253D%2527Georgia%252Cserif%2527%2520font-size%253D%252752%2527%2520fill%253D%2527%2523FAF7F0%2527%2520text-anchor%253D%2527middle%2527%253E%2524%253C%252Ftext%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -197,6 +197,16 @@ footer.credit{text-align:center;padding:22px 18px calc(28px + env(safe-area-inse
 footer.credit b{color:var(--green);font-weight:600}
 
 .hidden{display:none!important}
+
+/* Licencia */
+.lic-tira{position:relative;z-index:2;background:#F6E3BF;color:var(--ink);padding:9px 18px 9px 44px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.lic-tira button{background:var(--green);color:var(--paper);border:0;border-radius:10px;padding:9px 14px;font:600 14px 'Inter',sans-serif;cursor:pointer}
+.lic-muro{position:fixed;inset:0;z-index:50;background:var(--green-deep);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.lic-tira[hidden],.lic-muro[hidden]{display:none}
+.licCaja{background:var(--paper);border-radius:20px;padding:26px 22px;max-width:420px;width:100%;display:grid;gap:12px}
+.licCaja p{margin:0 0 6px;color:var(--ink-soft)}
+.licCaja small{text-align:center;color:var(--ink-soft)}
+.licEq{font:700 26px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-align:center;background:var(--paper-2);border-radius:12px;padding:14px;margin:8px 0 12px;user-select:all}
 </style>
 </head>
 <body>
@@ -210,6 +220,8 @@ footer.credit b{color:var(--green);font-weight:600}
     <div class="clock" id="clock" aria-live="off"><b>--:--</b><span>Colombia</span></div>
   </header>
 
+  <div class="lic-tira" id="licTira" hidden></div>
+
   <main id="main"><!-- render --></main>
 
   <button class="fab" id="fab">＋ Fiar</button>
@@ -220,10 +232,12 @@ footer.credit b{color:var(--green);font-weight:600}
   </footer>
 </div>
 
+<div class="lic-muro" id="licMuro" hidden></div>
 <div id="viewLayer"></div>
 <div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="licencia.js"></script>
 <script>
 "use strict";
 /* ============ Utilidades Colombia / formato ============ */
@@ -737,6 +751,9 @@ function abrirAjustes(){
     <div style="height:16px"></div>
     <button class="btn btn-green" id="cfgGuardar">Guardar ajustes</button>
     <div style="height:22px"></div>
+    <h4>Licencia</h4>
+    <p>${LIC.resumen()}</p>
+    <button class="btn btn-ghost" onclick="LIC.abrir()">Activar o renovar</button>
     <h4>Privacidad y datos</h4>
     <button class="btn btn-ghost" onclick="mostrarPolitica()">Ver política de datos (Habeas Data)</button>
     <div style="height:8px"></div>
@@ -991,6 +1008,7 @@ async function restaurarArchivo(file){
     let nc=0, nm=0;
     for(const c of data.clientes){ if(c && c.id){ await put('clientes',c); nc++; } }
     for(const m of data.movimientos){ if(m && m.id){ await put('movimientos',m); nm++; } }
+    await LIC.restaurar(data.prueba);
     if(data.config && typeof data.config==='object'){
       const guardar = (!CFG.tienda || CFG.tienda==='Mi tienda') && !CFG.tendero;
       if(guardar){ CFG=Object.assign(CFG,data.config,{k:'cfg'}); await guardarCfg(); }
@@ -1004,7 +1022,7 @@ async function restaurarArchivo(file){
 }
 
 async function exportar(){
-  const data={version:1,exportado:isoCO(),config:CFG,clientes:CLIENTES,movimientos:MOVS};
+  const data={version:1,exportado:isoCO(),prueba:LIC.inicio(),config:CFG,clientes:CLIENTES,movimientos:MOVS};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   await compartirODescargar(blob,'fiado-respaldo-'+nowCO().toLocaleDateString('en-CA',{timeZone:'America/Bogota'})+'.json','Respaldo Fiado');
 }
@@ -1111,7 +1129,7 @@ window.cambiarFiltroVista=cambiarFiltroVista;
 /* ---- Init ---- */
 (async function init(){
   tickClock(); setInterval(tickClock,1000*20);
-  try{ await openDB(); await cargarTodo(); render(); }
+  try{ await openDB(); await cargarTodo(); await LIC.iniciar(); render(); }
   catch(e){ main.innerHTML='<div class="empty"><div class="em">⚠️</div><h3>No se pudo abrir el almacenamiento</h3><p>Abre la app en tu navegador (Chrome/Safari) fuera del modo incógnito para guardar tus datos.</p></div>'; console.error(e); }
 })();
 </script>

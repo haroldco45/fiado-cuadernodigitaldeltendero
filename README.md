@@ -55,3 +55,12 @@ Bloque Open Graph / Twitter Card completo (9 etiquetas, `og:image` absoluta 1200
 ---
 
 Desarrollada por **Vibras Positivas HM** — Derechos de Autor Reservados
+
+---
+
+## Licencias (diciembre de 2026)
+
+- Prueba de **15 días** desde la primera vez que se abre. Después se bloquea; los datos no se borran y se puede sacar copia.
+- Activación con código por **un año**, amarrado al equipo. Se crea en `activador.html` con la clave maestra.
+- `licencia.js` solo lleva la clave pública. **La clave maestra no se sube nunca a este repositorio.**
+- `sw.js` hace que la app abra sin internet.
