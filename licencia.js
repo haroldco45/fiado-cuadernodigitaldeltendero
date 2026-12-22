@@ -4,7 +4,7 @@
 "use strict";
 const LIC = (function(){
   const PUB='BE0V0QF9sZBzVMzbKRAPfqbL_vigZmhK7KAz1fYnVhMOAkISx3nqKTeguDRNI9Qbz-_7tH0k4emhYc_ddiiCAbM';
-  const DIAS_PRUEBA=15, WA='573117700431', LS='fiado_lic';
+  const DIAS_PRUEBA=15, WA='573117700431', LS='fiado_lic', PRECIO='$120.000';
   const ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
   let L=null, licOk=false;
 
@@ -69,6 +69,7 @@ const LIC = (function(){
     if(cerrado && muro.hidden){
       muro.innerHTML='<div class="licCaja"><h2>'+(e.tipo==='vencida'?'Tu licencia de un año se venció':'Se terminaron tus 15 días de prueba')+'</h2>'+
         '<p>Tus clientes y tus cuentas siguen guardados en este celular. Con el código de activación los vuelves a ver de una vez.</p>'+
+        '<p><b>'+PRECIO+' por un año.</b></p>'+
         '<button class="btn btn-green" onclick="LIC.abrir()">'+(e.tipo==='vencida'?'Renovar por un año':'Activar por un año')+'</button>'+
         '<button class="btn btn-ghost" onclick="abrirRespaldo()">Sacar copia de mis datos</button>'+
         '<small>Vibras Positivas HM · WhatsApp 311 770 0431</small></div>';
@@ -85,14 +86,14 @@ const LIC = (function(){
   }
   function abrir(){
     const ren=!!L.codigo&&licOk;
-    openModal('<h2>'+(ren?'Renovar Fiado':'Activar Fiado por un año')+'</h2><p>'+resumen()+'</p>'+
+    openModal('<h2>'+(ren?'Renovar Fiado':'Activar Fiado por un año')+'</h2><p>'+resumen()+'</p><p><b>Valor: '+PRECIO+' por un año.</b></p>'+
       '<h4>1. Pide tu código</h4><p>El código sirve solo para este equipo:</p><div class="licEq">'+equipoTxt()+'</div>'+
       '<button class="btn btn-wa" id="licWa">Pedir código por WhatsApp</button>'+
       '<h4>2. Pega el código que te llegó</h4><textarea class="f" id="licCod" rows="4" placeholder="Pega aquí el mensaje completo" autocapitalize="off" spellcheck="false"></textarea>'+
       '<p id="licErr" role="alert" style="color:var(--red)"></p><button class="btn btn-green" id="licOk">Activar</button>'+
       '<div style="height:8px"></div><button class="btn btn-ghost" onclick="closeModal()">Cerrar</button>');
     document.getElementById('licWa').onclick=()=>{
-      const t='Hola, quiero '+(ren?'renovar':'activar')+' Fiado por un año.\nTienda: '+(CFG.tienda||'')+(CFG.tendero?'\nNombre: '+CFG.tendero:'')+'\nEquipo: '+equipoTxt()+'\nApp: '+location.origin+location.pathname.replace(/index\.html$/,'');
+      const t='Hola, quiero '+(ren?'renovar':'activar')+' Fiado por un año ('+PRECIO+').\nTienda: '+(CFG.tienda||'')+(CFG.tendero?'\nNombre: '+CFG.tendero:'')+'\nEquipo: '+equipoTxt()+'\nApp: '+location.origin+location.pathname.replace(/index\.html$/,'');
       window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank');
     };
     document.getElementById('licOk').onclick=async()=>{
